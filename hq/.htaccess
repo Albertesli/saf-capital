@@ -1,0 +1,10 @@
+DirectoryIndex index.php
+Options -Indexes
+<FilesMatch "^(core|integrations|editor)\.php$|^setup\.sha256$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(hq[.])?safcapital[.]id$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=302,L]

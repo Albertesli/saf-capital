@@ -20,11 +20,12 @@ function showMeta(data,type){
 }
 function showWeb(d){
   const sort=(a,b)=>b.at(-1)-a.at(-1);
-  table('Pengunjung per halaman',['Halaman','Pengunjung','Page views'],d.pages.sort(sort),'Homepage tercatat pada / dan dapat muncul sebagai /index.html atau /homepage.html bila alamat itu dibuka.');
+  const direct=d.source==='first_party';
+  table('Pengunjung per halaman',['Halaman','Pengunjung','Page views'],d.pages.sort(sort),direct?'Satu pengunjung dihitung per browser. Homepage digabung di /. Periode mengikuti WIB.':'Homepage tercatat pada / dan dapat muncul sebagai /index.html atau /homepage.html bila alamat itu dibuka.');
   table('Halaman pertama sesi',['Landing page','Pengunjung','Sesi'],d.landings.sort(sort));
   table('Lanjut ke halaman lain',['Dari','Pengunjung yang lanjut'],d.onward,'Pengunjung unik yang membuka halaman SAF lain dengan halaman asal tercatat sebagai referrer.');
   table('Tujuan berikutnya',['Dari','Ke','Pengunjung'],d.transitions.sort(sort));
-  table('UTM sesi',['Source','Medium','Campaign','Term','Content','Pengunjung','Sesi'],d.utm.sort(sort),'Berdasarkan sesi yang tercatat GA4. (not set) berarti nilai UTM tidak tersedia. Satu orang bisa muncul pada beberapa baris.');
+  table('UTM sesi',['Source','Medium','Campaign','Term','Content','Pengunjung','Sesi'],d.utm.sort(sort),direct?'UTM diambil saat sesi dimulai. Tanda — berarti parameter kosong. Sesi baru dimulai setelah 30 menit tanpa kunjungan halaman atau saat masuk dari kampanye baru.':'Berdasarkan sesi yang tercatat GA4. (not set) berarti nilai UTM tidak tersedia. Satu orang bisa muncul pada beberapa baris.');
 }
 const filters=document.querySelector('#filters');
 if(filters){

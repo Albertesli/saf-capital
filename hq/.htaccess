@@ -1,6 +1,6 @@
 DirectoryIndex index.php
 Options -Indexes
-<FilesMatch "^(core|integrations|editor)\.php$|^setup\.sha256$">
+<FilesMatch "^(core|integrations|editor|visitors)\.php$|^setup\.sha256$">
   Require all denied
 </FilesMatch>
 

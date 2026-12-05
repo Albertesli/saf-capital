@@ -5,7 +5,9 @@ const VISITOR_PAGES = ['/' => 'Homepage', '/market-outlook.html' => 'Market Outl
 const UTM_FIELDS = ['source', 'medium', 'campaign', 'term', 'content'];
 
 function initVisitorTables(PDO $db): void {
-    $db->exec('CREATE TABLE IF NOT EXISTS visit_sessions (
+    $db->exec('CREATE TABLE IF NOT EXISTS checkout_clicks(event TEXT PRIMARY KEY, clicked INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS checkout_dates ON checkout_clicks(clicked);
+    CREATE TABLE IF NOT EXISTS visit_sessions (
         id INTEGER PRIMARY KEY, visitor TEXT NOT NULL, started INTEGER NOT NULL,
         last_seen INTEGER NOT NULL, landing TEXT NOT NULL, utm TEXT NOT NULL
     );
@@ -25,6 +27,12 @@ function recordPage(array $hit): void {
     if(!is_string($page) || !isset(VISITOR_PAGES[$page]) || !is_string($visitor) || !is_string($event)
         || !preg_match('/^[a-f0-9]{32}$/D',$visitor) || !preg_match('/^[a-f0-9]{32}$/D',$event)){
         throw new DomainException('Kunjungan tidak valid.');
+    }
+    if(($hit['kind']??'view')==='checkout'){
+        if($page!=='/market-outlook.html')throw new DomainException('Halaman checkout tidak valid.');
+        $db=db();initVisitorTables($db);
+        $db->prepare('INSERT OR IGNORE INTO checkout_clicks(event,clicked) VALUES(?,?)')->execute([$event,time()]);
+        return;
     }
     $previous=$hit['previous']??null;
     if(!is_string($previous) || !isset(VISITOR_PAGES[$previous]))$previous=null;

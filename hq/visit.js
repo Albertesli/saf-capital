@@ -29,13 +29,18 @@
   for (const key of ['source', 'medium', 'campaign', 'term', 'content']) {
     utm[key] = (query.get('utm_' + key) || '').slice(0, 128);
   }
-  const send = () => {
+  const send = (kind = "view") => {
     fetch('/hq/collect.php', {
       method: 'POST', credentials: 'omit', referrerPolicy: 'origin',
       headers: {'Content-Type': 'application/json'},
-      keepalive: true, body: JSON.stringify({event: newId(), visitor, page, previous, utm})
+      keepalive: true, body: JSON.stringify({kind, event: newId(), visitor, page, previous, utm})
     }).catch(() => {});
   };
-  if (document.prerendering) document.addEventListener('prerenderingchange', send, {once: true});
+  if (document.prerendering) document.addEventListener('prerenderingchange', () => send(), {once: true});
   else send();
+  if(page === '/market-outlook.html'){
+    document.addEventListener('click', event => {
+      if(event.target instanceof Element && event.target.closest('a[data-checkout]'))send('checkout');
+    }, true);
+  }
 })();

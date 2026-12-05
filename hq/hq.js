@@ -15,7 +15,19 @@ function showMeta(data,type){
   const money=v=>data.currency?new Intl.NumberFormat('id-ID',{style:'currency',currency:data.currency,maximumFractionDigits:2}).format(v):num.format(v);
   const values=n=>[money(n.spend),n.impressions,n.links,n.lpv,n.impressions?num.format(n.clicks*100/n.impressions)+'%':'—',n.results,n.results?money(n.spend/n.results):'—'];
   const titles=['Spend','Impression','Link clicks','Landing page views','CTR (semua klik)',type,'CPR'];
-  const box=el('div');box.className='metrics';values(data.totals).forEach((v,i)=>{const card=el('div');card.className='metric';card.append(el('small',titles[i]),el('b',typeof v==='number'?num.format(v):v));box.append(card)});report.append(box);
+  const box=el('div');
+  box.className='metrics';
+  values(data.totals).forEach((value,i)=>{
+    const formatted=typeof value==='number'?num.format(value):value;
+    const card=el('div');
+    card.className='metric';
+    const amount=el('b',formatted);
+    if(formatted.length>18)amount.className='extra-long';
+    else if(formatted.length>12)amount.className='long';
+    card.append(el('small',titles[i]),amount);
+    box.append(card);
+  });
+  report.append(box);
   table('Kampanye',['Kampanye',...titles],data.rows.map(r=>[r.name,...values(r)]),'CPR dihitung dari spend dibagi jumlah hasil yang dipilih. Periode mengikuti zona waktu akun iklan.');
 }
 function showWeb(d){

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
-  const names = new Set(['/', '/market-outlook.html', '/market-outlook-v2.html', '/exclusive.html']);
+  const names = new Set(['/', '/market-outlook.html', '/market-outlook-v2.html','/market-outlook-v3.html', '/exclusive.html']);
   const path = value => ['/index.html', '/homepage.html'].includes(value) ? '/' : value;
   const page = path(location.pathname);
   if (!names.has(page) || !window.crypto?.getRandomValues) return;
@@ -38,7 +38,7 @@
   };
   if (document.prerendering) document.addEventListener('prerenderingchange', () => send(), {once: true});
   else send();
-  if(['/market-outlook.html','/market-outlook-v2.html'].includes(page)){
+  if(['/market-outlook.html','/market-outlook-v2.html','/market-outlook-v3.html'].includes(page)){
     document.addEventListener('click', event => {
       if(event.target instanceof Element && event.target.closest('a[data-checkout]'))send('checkout');
     }, true);

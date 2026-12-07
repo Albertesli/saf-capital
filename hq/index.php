@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
         if(!$me){login($first);done('funnel');}
         if($action==='logout'){$_SESSION=[];session_destroy();header('Location: ./',true,303);exit;}
         if(isset($nav['editor']) && in_array($action,['save','publish'],true)){
-            editEdition($action==='publish');done('editor',$action==='publish'?'Edisi sudah terbit di Market Outlook.':'Draf tersimpan.');
+            editEdition($action==='publish');done('editor',$action==='publish'?'Edisi sudah terbit di Market Outlook V1, V2, dan V3.':'Draf tersimpan.');
         }
         if($me['role']!=='admin')throw new DomainException('Akses terbatas.');
         if($action==='team'){
@@ -82,11 +82,11 @@ function inputField(string $label,string $name,string $type='text',string $value
 <form id="filters" class="filters" data-report="<?=$page?>"><?php inputField('Dari','start','date',date('Y-m-d',strtotime('-6 days')));inputField('Sampai','end','date',date('Y-m-d'));if($page==='meta'):?><label>Hasil untuk CPR<select name="result"><?php foreach(RESULTS as $k=>$v):?><option value="<?=h($k)?>"><?=h($v)?></option><?php endforeach;?></select></label><?php elseif($page==='web'):?><label>Sumber data<select name="source"><option value="site">Situs SAF · langsung</option><?php if(setting('ga_id')):?><option value="ga4">Google Analytics 4</option><?php endif;?></select></label><?php endif;?><button>Tampilkan</button></form>
 <div id="status" role="status"></div><div id="report"></div>
 <?php elseif($page==='editor'): $d=draft();$live=json_decode(setting('live','null'),true);?>
-<p class="lead">Siapkan cuplikan mingguan untuk <a href="<?=LANDING?>/market-outlook.html#contoh" target="_blank" rel="noopener">SAF Market Outlook ↗</a>.</p>
+<p class="lead">Terbitkan satu edisi untuk semua landing page Market Outlook. Lihat cuplikan di <a href="<?=LANDING?>/market-outlook.html#contoh" target="_blank" rel="noopener">V1</a>, <a href="<?=LANDING?>/market-outlook-v2.html#contoh" target="_blank" rel="noopener">V2</a>, atau <a href="<?=LANDING?>/market-outlook-v3.html#contoh" target="_blank" rel="noopener">V3</a>.</p>
 <p class="status">Edisi di landing page · <?=h($live['edition']??'2026-11-16')?></p>
 <form method="post" enctype="multipart/form-data" id="edition"><?=csrfInput()?><input type="hidden" name="revision" value="<?=$d['revision']??0?>">
 <section class="panel"><h2>Edisi</h2><?php inputField('Tanggal terbit','edition','date',$d['edition']);?><label>Pengantar<textarea name="intro" maxlength="320" required><?=h($d['intro'])?></textarea></label></section>
-<?php foreach(SLOTS as $key=>$label):$p=$d['panels'][$key];?><section class="panel slot" data-slot="<?=$key?>"><div><h2><?=h($label)?></h2><?php inputField('Judul',$key.'_title','text',$p['title']);if($key!=='flow'):?><label>Pembahasan<textarea name="<?=$key?>_body" maxlength="1600" required><?=h($p['body'])?></textarea></label><?php endif;?><label>Ganti gambar (maks. 4 MB)<input type="file" name="<?=$key?>" accept="image/png,image/jpeg,image/webp"></label></div><img class="sample" src="<?=h(imageUrl($p['image']))?>" alt="Cuplikan <?=h($label)?>"></section><?php endforeach;?>
+<?php foreach(SLOTS as $key=>$label):$p=$d['panels'][$key];?><section class="panel slot" data-slot="<?=$key?>"><div><h2><?=h($label)?></h2><?php inputField('Judul',$key.'_title','text',$p['title']);?><label>Pembahasan<?=$key==='flow'?' (opsional)':''?><textarea name="<?=$key?>_body" maxlength="1600" <?=$key==='flow'?'':'required'?>><?=h($p['body'])?></textarea></label><label>Ganti gambar (maks. 4 MB)<input type="file" name="<?=$key?>" accept="image/png,image/jpeg,image/webp"></label></div><img class="sample" src="<?=h(imageUrl($p['image']))?>" alt="Cuplikan <?=h($label)?>"></section><?php endforeach;?>
 <div class="actions"><button name="action" value="save" class="quiet">Simpan draf</button><button type="button" id="preview" class="quiet">Pratinjau</button><button name="action" value="publish">Terbitkan edisi ↗</button></div></form>
 <dialog id="previewDialog"><button type="button" id="dismiss" class="quiet">Tutup</button><div id="previewBody"></div></dialog>
 <?php elseif($page==='settings'):?>

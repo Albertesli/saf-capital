@@ -35,7 +35,7 @@ function editEdition(bool $publish): void {
         $d['edition']=$date;$d['intro']=field('intro',320);
         foreach(SLOTS as $key=>$label){
             $p=&$d['panels'][$key];$p['title']=field($key.'_title',140);
-            $p['body']=$key==='flow'?'':field($key.'_body',1600);
+            $p['body']=$key==='flow' && trim($_POST['flow_body']??'')===''?'':field($key.'_body',1600);
             $p['image']=imageField($key,$p['image']);unset($p);
         }
         $d['revision']=($d['revision']??0)+1;

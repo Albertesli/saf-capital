@@ -3,7 +3,7 @@ declare(strict_types=1);
 date_default_timezone_set('Asia/Jakarta');
 umask(0077);
 const LANDING = 'https://safcapital.id';
-const SLOTS = ['market'=>'IHSG View','technical'=>'Teknikal & Flow','flow'=>'Broker Summary','plan'=>'Trading Plan'];
+const SLOTS = ['market'=>'IHSG View','technical'=>'Teknikal','flow'=>'Broker Summary','plan'=>'Trading Plan'];
 function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function privateDir(): string { return getenv('SAF_HQ_DATA_DIR') ?: dirname(__DIR__,2).'/saf-hq-private'; }
 function db(): PDO {

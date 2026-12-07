@@ -289,7 +289,7 @@ em {
 
 .report-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   width: min(100%, 560px);
   margin-bottom: 17px;
@@ -927,7 +927,7 @@ em {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
-.admr-card{display:block;width:min(100%,460px);justify-self:center}.admr-card img{width:100%;height:auto;display:block;border-radius:24px}.hero h1{font-size:clamp(2.7rem,6vw,5.7rem)}.hero h1 em{font-size:.94em}.early-proof .testimonials{margin-top:0}.early-proof{padding-block:clamp(40px,6vw,76px)}@media(max-width:720px){.admr-card{width:min(100%,360px);margin-top:16px}}
+.hero h1{font-size:clamp(2.7rem,6vw,5.7rem)}.hero h1 em{font-size:.94em}.early-proof .testimonials{margin-top:0}.early-proof{padding-block:clamp(40px,6vw,76px)}
 </style>
 <script>
 (() => {
@@ -987,7 +987,15 @@ em {
         <p class="hero-note">Mulai Rp298.000 untuk 3 bulan</p>
       </div>
 
-      <a class="admr-card" href="#contoh" aria-label="Intip contoh trading plan SAF"><img src="admr-target-pertama.webp" width="760" height="760" fetchpriority="high" alt="ADMR menyentuh Rp1.360, target pertama Rp1.360–1.440 dari edisi 26 Oktober 2026."></a>
+      <a class="hero-art" href="#contoh" aria-label="Buka cuplikan analisa SAF Market Outlook edisi 16 November 2026">
+        <div class="hero-paper" aria-hidden="true">
+          <img src="ihsg-view.webp" width="967" height="738" alt="">
+        </div>
+        <div class="hero-cover">
+          <img src="cover-edisi-16-november.webp" width="740" height="1219" alt="Sampul SAF Market Outlook edisi 16 November 2026">
+        </div>
+        <span class="hero-caption">Intip edisi 16 Nov 2026 <span aria-hidden="true">↗</span></span>
+      </a>
     </div>
   </section>
 
@@ -1094,7 +1102,8 @@ em {
 
       <div class="report-tabs" role="tablist" aria-label="Isi analisa SAF">
         <button type="button" class="report-tab" id="tab-market" role="tab" aria-selected="true" aria-controls="panel-market">IHSG View</button>
-        <button type="button" class="report-tab" id="tab-technical" role="tab" aria-selected="false" aria-controls="panel-technical" tabindex="-1">Teknikal &amp; Flow</button>
+        <button type="button" class="report-tab" id="tab-technical" role="tab" aria-selected="false" aria-controls="panel-technical" tabindex="-1">Teknikal</button>
+        <button type="button" class="report-tab" id="tab-flow" role="tab" aria-selected="false" aria-controls="panel-flow" tabindex="-1">Broker Flow</button>
         <button type="button" class="report-tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="panel-plan" tabindex="-1">Trading Plan</button>
       </div>
 
@@ -1113,10 +1122,20 @@ em {
         <div class="report-copy">
           <h3>HRUM kembali ke area support</h3>
           <blockquote>“Secara technical, HRUM kembali mendekati support kuat 640–675 yang sebelumnya mampu menahan penurunan pada 2025 dan kembali menjadi titik pantulan pada Juni 2026.”</blockquote>
-          <button type="button" class="inline-button" data-preview="Broker flow HRUM · Edisi 16 November 2026" data-src="hrum-broker-flow.webp" aria-haspopup="dialog">Lihat broker flow HRUM <span aria-hidden="true">↗</span></button>
         </div>
         <button type="button" class="report-image image-trigger" data-preview="Teknikal HRUM · Edisi 16 November 2026" aria-label="Perbesar cuplikan teknikal HRUM" aria-haspopup="dialog">
           <img src="hrum-teknikal.webp" width="967" height="652" loading="lazy" alt="Cuplikan asli chart teknikal HRUM, dengan area support dan resistance">
+          <span class="image-action" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="report-panel" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+        <div class="report-copy">
+          <h3>Broker flow HRUM</h3>
+          <p>Lihat broker mana yang paling banyak beli dan jual di broker summary.</p>
+        </div>
+        <button type="button" class="report-image image-trigger" data-preview="Broker flow HRUM · Edisi 16 November 2026" aria-label="Perbesar broker summary HRUM" aria-haspopup="dialog">
+          <img src="hrum-broker-flow.webp" width="967" height="669" loading="lazy" alt="Broker summary HRUM dari SAF Market Outlook">
           <span class="image-action" aria-hidden="true">↗</span>
         </button>
       </div>
@@ -1783,6 +1802,6 @@ em {
   });
 })();
 </script>
-<script defer src="hq/edition.js"></script>
+<script defer src="hq/edition.js?v=flow2"></script>
 </body>
 </html>

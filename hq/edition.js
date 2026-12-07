@@ -12,15 +12,20 @@
     if(!['market','technical','flow','plan'].every(k=>panels[k]?.title && (original.includes(panels[k].image)||/^[a-f0-9]{64}$/.test(panels[k].image))))return;
     const date=new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeZone:'UTC'}).format(new Date(edition.edition+'T00:00:00Z'));
     section.querySelector('.section-head p').textContent=edition.intro+' · '+date;
-    for(const key of ['market','technical','plan']){
-      const panel=document.getElementById('panel-'+key), p=panels[key], trigger=panel.querySelector('.report-image');
+    for(const key of ['market','technical','flow','plan']){
+      const panel=document.getElementById('panel-'+key);
+      if(!panel)continue;
+      const p=panels[key], trigger=panel.querySelector('.report-image');
       panel.querySelector('h3').textContent=p.title;
-      panel.querySelector('.report-copy blockquote,.report-copy p').textContent=p.body;
+      if(key!=='flow'||p.body)panel.querySelector('.report-copy blockquote,.report-copy p').textContent=p.body;
       trigger.dataset.preview=p.title+' · '+date;trigger.dataset.src=url(p.image);trigger.setAttribute('aria-label','Perbesar '+p.title);
       const img=trigger.querySelector('img');img.src=url(p.image);img.alt=p.title;
     }
-    const flow=section.querySelector('.inline-button');flow.dataset.preview=panels.flow.title+' · '+date;flow.dataset.src=url(panels.flow.image);
-    flow.replaceChildren(document.createTextNode('Lihat '+panels.flow.title+' '),flow.querySelector('span'));
+    const flow=section.querySelector('.inline-button');
+    if(flow){
+      flow.dataset.preview=panels.flow.title+' · '+date;flow.dataset.src=url(panels.flow.image);
+      flow.replaceChildren(document.createTextNode('Lihat '+panels.flow.title+' '),flow.querySelector('span'));
+    }
     const hero=document.querySelector('.hero-art');if(hero){hero.setAttribute('aria-label','Buka cuplikan edisi '+date);hero.querySelector('.hero-caption').firstChild.textContent='Intip edisi '+date+' '}
   }catch{ /* The static edition remains available when the feed is offline. */ }
 })();

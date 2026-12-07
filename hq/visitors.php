@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const VISITOR_PAGES = ['/' => 'Homepage', '/market-outlook.html' => 'Market Outlook', '/exclusive.html' => 'Exclusive'];
+const VISITOR_PAGES = ['/' => 'Homepage', '/market-outlook.html' => 'Market Outlook', '/market-outlook-v2.html' => 'Market Outlook V2', '/exclusive.html' => 'Exclusive'];
 const UTM_FIELDS = ['source', 'medium', 'campaign', 'term', 'content'];
 
 function initVisitorTables(PDO $db): void {
@@ -29,7 +29,7 @@ function recordPage(array $hit): void {
         throw new DomainException('Kunjungan tidak valid.');
     }
     if(($hit['kind']??'view')==='checkout'){
-        if($page!=='/market-outlook.html')throw new DomainException('Halaman checkout tidak valid.');
+        if(!in_array($page,['/market-outlook.html','/market-outlook-v2.html'],true))throw new DomainException('Halaman checkout tidak valid.');
         $db=db();initVisitorTables($db);
         $db->prepare('INSERT OR IGNORE INTO checkout_clicks(event,clicked) VALUES(?,?)')->execute([$event,time()]);
         return;

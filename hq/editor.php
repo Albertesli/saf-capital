@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 function draft(): array {
-    return json_decode(setting('draft',file_get_contents(__DIR__.'/seed.json')),true,512,JSON_THROW_ON_ERROR);
+    $seed=file_get_contents(__DIR__.'/seed.json');
+    $draft=json_decode(setting('draft',$seed),true,512,JSON_THROW_ON_ERROR);
+    $draft['panels'] += json_decode($seed,true,512,JSON_THROW_ON_ERROR)['panels'];
+    return $draft;
 }
 function field(string $key,int $max): string {
     $v=trim((string)($_POST[$key]??''));

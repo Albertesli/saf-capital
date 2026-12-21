@@ -289,9 +289,9 @@ em {
 
 .report-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
-  width: min(100%, 560px);
+  width: min(100%, 700px);
   margin-bottom: 17px;
   padding: 5px;
   border: 1px solid #dfd9ca;
@@ -881,7 +881,10 @@ em {
   .feature-grid, .pricing-grid { grid-template-columns: 1fr; gap: 11px; }
   .feature { padding: 21px; }
   .feature-key { margin-bottom: 12px; }
-  .report-tabs { width: 100%; margin-bottom: 11px; border-radius: 17px; gap: 3px; }
+  .report-tabs { width: 100%; margin-bottom: 11px; border-radius: 17px; gap: 3px; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .report-tabs .report-tab { grid-column: span 3; padding-inline: 2px; }
+  .report-tabs #tab-fundamental { grid-column: span 4; }
+  .report-tabs .report-tab:nth-last-child(-n+2) { grid-column: span 5; }
   .report-tab { font-size: clamp(.82rem, 2.55vw, 1rem); border-radius: 12px; }
   .report-panel { grid-template-columns: 1fr; min-height: 0; padding: 16px; gap: 16px; }
   .report-copy h3 { margin-bottom: 7px; }
@@ -1029,11 +1032,12 @@ em {
     <div class="wrap">
       <div class="section-head">
         <h2 id="preview-title">Ini yang masuk ke email kamu <em>setiap Minggu.</em></h2>
-        <p>Intip Chart (Teknikal), Flow (Broker Summary), dan Trading Plan dari edisi 16 November 2026.</p>
+        <p>Intip ulasan IHSG, fundamental saham, chart teknikal, broker flow, dan trading plan.</p>
       </div>
 
       <div class="report-tabs" role="tablist" aria-label="Isi analisa SAF">
         <button type="button" class="report-tab" id="tab-market" role="tab" aria-selected="true" aria-controls="panel-market">IHSG View</button>
+        <button type="button" class="report-tab" id="tab-fundamental" role="tab" aria-selected="false" aria-controls="panel-fundamental" tabindex="-1">Fundamental</button>
         <button type="button" class="report-tab" id="tab-technical" role="tab" aria-selected="false" aria-controls="panel-technical" tabindex="-1">Teknikal</button>
         <button type="button" class="report-tab" id="tab-flow" role="tab" aria-selected="false" aria-controls="panel-flow" tabindex="-1">Broker Flow</button>
         <button type="button" class="report-tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="panel-plan" tabindex="-1">Trading Plan</button>
@@ -1046,6 +1050,17 @@ em {
         </div>
         <button type="button" class="report-image image-trigger" data-preview="IHSG View · 13 November 2026" aria-label="Perbesar cuplikan IHSG View" aria-haspopup="dialog">
           <img src="ihsg-view.webp" width="967" height="738" alt="Cuplikan asli IHSG View dengan chart harian dan area support serta resistance pada 13 November 2026">
+          <span class="image-action" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="report-panel" id="panel-fundamental" role="tabpanel" aria-labelledby="tab-fundamental" hidden>
+        <div class="report-copy">
+          <h3>Fundamental BUMI</h3>
+          <p>Dalam edisi 21 Desember 2026, SAF membahas pertumbuhan pendapatan dan laba bersih BUMI selama sembilan bulan pertama 2026, serta pengaruh volume penjualan dan efisiensi strip ratio.</p>
+        </div>
+        <button type="button" class="report-image image-trigger" data-preview="Fundamental BUMI · 21 Desember 2026" aria-label="Perbesar cuplikan fundamental BUMI" aria-haspopup="dialog">
+          <img src="bumi-fundamental-21-des-2026.webp" width="802" height="778" loading="lazy" alt="Fundamental BUMI edisi 21 Desember 2026. Menurut SAF, pendapatan dan laba bersih 9M26 tumbuh 38,9% dan 405% secara tahunan dalam USD.">
           <span class="image-action" aria-hidden="true">↗</span>
         </button>
       </div>
@@ -1797,6 +1812,6 @@ em {
   });
 })();
 </script>
-<script defer src="hq/edition.js?v=flow2"></script>
+<script defer src="hq/edition.js?v=fundamental1"></script>
 </body>
 </html>
